@@ -25,13 +25,14 @@
     header{background:rgba(17,24,39,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
     html:not(.dark) header{background:rgba(255,255,255,.88)}
     .nav-container{max-width:1200px;margin:0 auto;padding:0 1.25rem;height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .brand{display:flex;align-items:center;gap:10px}.brand-icon{width:40px;height:40px;background:linear-gradient(135deg,#6366F1,#10B981);border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 18px rgba(99,102,241,.35)}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand-icon{width:40px;height:40px;border-radius:12px;overflow:hidden;flex:none;box-shadow:0 6px 18px rgba(99,102,241,.35);background:linear-gradient(135deg,#4F46E5,#10B981);display:flex;align-items:center;justify-content:center;color:#fff}
+    .brand-icon img{width:100%;height:100%;object-fit:cover;display:block}
     .brand-title{font-size:1.18rem;font-weight:800;letter-spacing:-.5px}.brand-badge{font-size:.65rem;background:rgba(99,102,241,.16);color:#818CF8;padding:3px 8px;border-radius:999px;font-weight:800;margin-left:5px}
     .nav-actions{display:flex;align-items:center;gap:8px;position:relative}
     .btn-icon{background:var(--soft);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:12px;cursor:pointer;font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.15s}
     .btn-icon:hover{transform:translateY(-1px);border-color:rgba(99,102,241,.45)}
     .btn-sm{padding:5px 10px;font-size:.74rem;border-radius:9px}
-    .btn-install{border-color:rgba(16,185,129,.45);color:var(--success);background:rgba(16,185,129,.1)}
     .btn-logout{border-color:rgba(239,68,68,.35);color:var(--danger);background:rgba(239,68,68,.08)}.btn-logout:hover{background:rgba(239,68,68,.16);border-color:var(--danger)}
 
     .profile-pill{background:var(--soft);border:1px solid var(--border);color:var(--text);padding:4px 10px 4px 4px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;transition:.15s;max-width:190px}
@@ -43,6 +44,21 @@
     .dropdown{display:none;position:absolute;right:0;top:54px;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);width:265px;padding:8px;z-index:50}.dropdown.show{display:block}
     .dropdown-user{padding:10px 12px;margin-bottom:6px;border-radius:12px;background:var(--soft);font-size:.75rem;color:var(--muted);overflow-wrap:anywhere;font-weight:600;display:flex;align-items:center;gap:10px}
     .dropdown-item{width:100%;text-align:left;padding:10px 12px;background:none;border:none;border-radius:10px;color:var(--text);font-size:.84rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px}.dropdown-item:hover{background:var(--soft)}
+
+    /* Expressive Install Sheet (YouTube Studio style) */
+    .install-sheet{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 1.5rem);max-width:460px;background:var(--card);border:1px solid rgba(99,102,241,.4);border-radius:24px;padding:1.2rem;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:55;display:flex;flex-direction:column;gap:14px;animation:slideUp .28s ease-out}
+    @keyframes slideUp{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+    .install-top{display:flex;align-items:center;gap:14px}
+    .install-logo{width:56px;height:56px;border-radius:16px;overflow:hidden;flex:none;box-shadow:0 8px 20px rgba(79,70,229,.35);background:linear-gradient(135deg,#4F46E5,#10B981)}
+    .install-logo img{width:100%;height:100%;object-fit:cover;display:block}
+    .install-tag{display:inline-block;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#34D399;background:rgba(16,185,129,.14);padding:3px 8px;border-radius:999px;margin-bottom:4px}
+    .install-title{font-size:1.05rem;font-weight:800;line-height:1.2}
+    .install-sub{font-size:.8rem;color:var(--muted);margin-top:3px;line-height:1.4}
+    .install-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:8px}
+    .btn-ghost{background:var(--soft);border:1px solid var(--border);color:var(--text);padding:11px 12px;border-radius:13px;font-weight:700;font-size:.82rem;cursor:pointer}
+    .btn-ghost:hover{border-color:var(--muted)}
+    .btn-get{background:linear-gradient(135deg,#10B981,#059669);color:#fff;border:none;padding:11px 14px;border-radius:13px;font-weight:800;font-size:.84rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 8px 20px rgba(16,185,129,.35)}
+    .btn-get:hover{opacity:.94}
 
     .auth-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 1.25rem}
     .auth-shell{max-width:940px;width:100%;background:var(--card);border:1px solid var(--border);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr}
@@ -137,20 +153,21 @@
 
     @media(max-width:960px){.overview-grid{grid-template-columns:1fr 1fr}.wallet-card{grid-column:1/-1}.content-grid{grid-template-columns:1fr}}
     @media(max-width:760px){.auth-shell{grid-template-columns:1fr}.auth-visual{padding:1.5rem}}
-    @media(max-width:560px){.nav-container{padding:0 .75rem}.brand-badge,.hide-xs,.profile-pill-name{display:none}.profile-pill{padding:3px}.brand-title{font-size:1.05rem}.overview-grid{grid-template-columns:1fr}.tx-tools{grid-template-columns:1fr}.tx-item{flex-wrap:wrap}.tx-left{flex-basis:100%}.tx-right{margin-left:auto}.table-card{padding:1.1rem}.donut-wrap{flex-direction:column;text-align:center}.grid-2{grid-template-columns:1fr}}
+    @media(max-width:560px){.nav-container{padding:0 .75rem}.brand-badge,.hide-xs,.profile-pill-name{display:none}.profile-pill{padding:3px}.brand-title{font-size:1.05rem}.overview-grid{grid-template-columns:1fr}.tx-tools{grid-template-columns:1fr}.tx-item{flex-wrap:wrap}.tx-left{flex-basis:100%}.tx-right{margin-left:auto}.table-card{padding:1.1rem}.donut-wrap{flex-direction:column;text-align:center}.grid-2{grid-template-columns:1fr}.install-actions{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <header>
     <div class="nav-container">
       <div class="brand">
-        <div class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm13 5h5v2h-5a1 1 0 0 1 0-2z"/></svg></div>
+        <div class="brand-icon">
+          <img src="./icon-192.png" alt="MYBUDGET" onerror="this.remove();this.parentNode.innerHTML='<svg viewBox=\'0 0 24 24\'><path d=\'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm13 5h5v2h-5a1 1 0 0 1 0-2z\'/></svg>'">
+        </div>
         <div><span class="brand-title">MYBUDGET</span> <span class="brand-badge">PRO</span></div>
       </div>
       <div class="nav-actions">
         <button id="langBtn" class="btn-icon" data-label="lang"><span data-icon="globe"></span><span id="langText">PT</span></button>
         <button id="themeBtn" class="btn-icon" data-label="theme"><span id="themeIcon" data-icon="sun"></span></button>
-        <button type="button" class="btn-icon btn-install" id="installBtn" hidden><span data-icon="phone"></span><span class="hide-xs" data-i="installApp"></span></button>
         <button type="button" class="profile-pill" id="profileBtn" hidden>
           <span class="avatar-circle" id="headerAvatar">MB</span>
           <span class="profile-pill-name" id="headerName"></span>
@@ -323,6 +340,24 @@
     </div>
   </main>
 
+  <!-- Banner Expressivo estilo YouTube Studio -->
+  <aside id="installBanner" class="install-sheet" hidden>
+    <div class="install-top">
+      <div class="install-logo">
+        <img src="./icon-192.png" alt="MYBUDGET" onerror="this.remove()">
+      </div>
+      <div style="min-width:0;flex:1">
+        <span class="install-tag" data-i="installBannerBadge"></span>
+        <div class="install-title" data-i="installBannerTitle"></div>
+        <p class="install-sub" data-i="installBannerSub"></p>
+      </div>
+    </div>
+    <div class="install-actions">
+      <button type="button" class="btn-ghost" id="continueSiteBtn" data-i="continueWeb"></button>
+      <button type="button" class="btn-get" id="bannerInstallBtn"><span data-icon="phone"></span><span data-i="installNow"></span></button>
+    </div>
+  </aside>
+
   <footer><strong>MYBUDGET</strong> — <span data-i="dev"></span> <strong>Messias Matsinhe</strong> | WhatsApp: +258 866 737 339 | Núcleo de Ensino de Produtividade (NEP)</footer>
 
   <!-- Modal Transacção -->
@@ -442,6 +477,11 @@ const T={
   impBad:['Ficheiro inválido. Nada foi alterado.','Invalid file. Nothing was changed.'],imported:['Transacções importadas: {n}.','Transactions imported: {n}.'],
   lang:['Mudar idioma','Change language'],theme:['Mudar tema','Change theme'],menu:['Menu','Menu'],dev:['Desenvolvido por','Developed by'],showPass:['Mostrar/ocultar palavra-passe','Show/hide password'],
   installApp:['Instalar App','Install App'],appInstalled:['MYBUDGET instalado no telemóvel!','MYBUDGET installed!'],
+  installBannerBadge:['App Oficial • Grátis','Official App • Free'],
+  installBannerTitle:['Use o aplicativo MYBUDGET','Get the MYBUDGET app'],
+  installBannerSub:['Abra mais rápido, em ecrã inteiro e com ícone próprio no seu telemóvel.','Open faster, full-screen and straight from your home screen.'],
+  installNow:['Baixar / Instalar App','Install / Get App'],
+  continueWeb:['Continuar no site','Continue on site'],
   installHelp:['No Android (Chrome): toque nos 3 pontinhos do navegador e escolha "Instalar aplicativo" ou "Adicionar à tela inicial".\n\nNo iPhone (Safari): toque em Partilhar e escolha "Adicionar à tela de início".','On Android (Chrome): tap the browser menu and choose "Install app" or "Add to Home screen".\n\nOn iPhone (Safari): tap Share and choose "Add to Home Screen".'],
   authSub:['Entre ou crie o seu perfil pessoal.','Sign in or create your personal profile.'],
   loginTab:['Entrar','Sign in'],signupTab:['Criar conta','Sign up'],email:['Email','Email'],pass:['Palavra-passe (mín. 6 caracteres)','Password (min. 6 characters)'],
@@ -1039,28 +1079,37 @@ $('csvBtn').onclick=exportCSV;
 $('jsonBtn').onclick=()=>download(`mybudget_backup_${iso(new Date())}.json`,JSON.stringify(list,null,2),'application/json');
 $('impBtn').onclick=()=>$('file').click();
 $('waBtn').onclick=()=>window.open('https://wa.me/258866737339','_blank','noopener');
-$('aboutBtn').onclick=()=>ask(t('about'),'MYBUDGET v2.3 (PWA Cloud)\nDev: Messias Matsinhe\nEmail: matsinhemessias7@gmail.com\nWhatsApp: +258 866 737 339\nNEP Moçambique',[[t('close')]]);
+$('aboutBtn').onclick=()=>ask(t('about'),'MYBUDGET v2.4 (PWA Cloud)\nDev: Messias Matsinhe\nEmail: matsinhemessias7@gmail.com\nWhatsApp: +258 866 737 339\nNEP Moçambique',[[t('close')]]);
 
-// PWA: Service Worker e botão Instalar App
+// PWA: Banner estilo YouTube Studio + Service Worker
 const isStandalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-if(!isStandalone)$('menuInstallBtn').hidden=false;
+let skippedInstall=false;try{skippedInstall=sessionStorage.getItem('mybudget_skip_install')==='1'}catch(e){}
+if(!isStandalone){
+  $('menuInstallBtn').hidden=false;
+  if(!skippedInstall)$('installBanner').hidden=false;
+}
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();deferredPrompt=e;
-  $('installBtn').hidden=false;$('menuInstallBtn').hidden=false;
+  if(!isStandalone&&!skippedInstall)$('installBanner').hidden=false;
 });
 window.addEventListener('appinstalled',()=>{
-  deferredPrompt=null;$('installBtn').hidden=true;$('menuInstallBtn').hidden=true;toast(t('appInstalled'));
+  deferredPrompt=null;$('installBanner').hidden=true;$('menuInstallBtn').hidden=true;toast(t('appInstalled'));
 });
 const triggerInstall=async()=>{
   $('dropdownMenu').classList.remove('show');
   if(deferredPrompt){
     deferredPrompt.prompt();await deferredPrompt.userChoice;
-    deferredPrompt=null;$('installBtn').hidden=true;
+    deferredPrompt=null;$('installBanner').hidden=true;
   }else{
     ask(t('installApp'),t('installHelp'),[[t('close')]]);
   }
 };
-$('installBtn').onclick=triggerInstall;$('menuInstallBtn').onclick=triggerInstall;
+$('bannerInstallBtn').onclick=triggerInstall;
+$('menuInstallBtn').onclick=triggerInstall;
+$('continueSiteBtn').onclick=()=>{
+  $('installBanner').hidden=true;skippedInstall=true;
+  try{sessionStorage.setItem('mybudget_skip_install','1')}catch(e){}
+};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 lang=read('mybudget_lang')==='en'?'en':'pt';
