@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.mybudget1.twa",
+        "sha256_cert_fingerprints": ["4F:41:76:CA:B6:AE:FB:2D:21:3E:66:9C:8C:A0:36:8A:D8:50:D5:61:04:02:D8:0E:CD:A7:76:63:82:A6:43:DA"]
+      }
+    }]
