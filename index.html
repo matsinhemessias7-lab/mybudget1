@@ -25,10 +25,12 @@
     header{background:rgba(17,24,39,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30}
     html:not(.dark) header{background:rgba(255,255,255,.88)}
     .nav-container{max-width:1200px;margin:0 auto;padding:0 1.25rem;height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .nav-left{display:flex;align-items:center;gap:12px}
+    .btn-menu-left{width:40px;height:40px;padding:0;justify-content:center;border-radius:12px}
     .brand{display:flex;align-items:center;gap:10px}
-    .brand-icon{width:40px;height:40px;border-radius:12px;overflow:hidden;flex:none;box-shadow:0 6px 18px rgba(99,102,241,.35);background:linear-gradient(135deg,#4F46E5,#10B981);display:flex;align-items:center;justify-content:center;color:#fff}
+    .brand-icon{width:38px;height:38px;border-radius:12px;overflow:hidden;flex:none;box-shadow:0 6px 18px rgba(99,102,241,.35);background:linear-gradient(135deg,#4F46E5,#10B981);display:flex;align-items:center;justify-content:center;color:#fff}
     .brand-icon img{width:100%;height:100%;object-fit:cover;display:block}
-    .brand-title{font-size:1.18rem;font-weight:800;letter-spacing:-.5px}.brand-badge{font-size:.65rem;background:rgba(99,102,241,.16);color:#818CF8;padding:3px 8px;border-radius:999px;font-weight:800;margin-left:5px}
+    .brand-title{font-size:1.16rem;font-weight:800;letter-spacing:-.5px}.brand-badge{font-size:.65rem;background:rgba(99,102,241,.16);color:#818CF8;padding:3px 8px;border-radius:999px;font-weight:800;margin-left:5px}
     .nav-actions{display:flex;align-items:center;gap:8px;position:relative}
     .btn-icon{background:var(--soft);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:12px;cursor:pointer;font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.15s}
     .btn-icon:hover{transform:translateY(-1px);border-color:rgba(99,102,241,.45)}
@@ -41,9 +43,19 @@
     .avatar-circle img{width:100%;height:100%;object-fit:cover;display:block}
     .profile-pill-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-    .dropdown{display:none;position:absolute;right:0;top:54px;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);width:265px;padding:8px;z-index:50}.dropdown.show{display:block}
-    .dropdown-user{padding:10px 12px;margin-bottom:6px;border-radius:12px;background:var(--soft);font-size:.75rem;color:var(--muted);overflow-wrap:anywhere;font-weight:600;display:flex;align-items:center;gap:10px}
-    .dropdown-item{width:100%;text-align:left;padding:10px 12px;background:none;border:none;border-radius:10px;color:var(--text);font-size:.84rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px}.dropdown-item:hover{background:var(--soft)}
+    /* Left Navigation Drawer (YouTube Studio / Google Studio Style) */
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(4px);z-index:70;opacity:0;pointer-events:none;transition:opacity .24s ease}
+    .drawer-backdrop.show{opacity:1;pointer-events:auto}
+    .side-drawer{position:fixed;top:0;left:0;bottom:0;width:305px;max-width:86vw;background:var(--card);border-right:1px solid var(--border);box-shadow:14px 0 42px rgba(0,0,0,.45);z-index:75;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .26s cubic-bezier(.22,1,.36,1)}
+    .side-drawer.open{transform:translateX(0)}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);height:68px}
+    .drawer-user{margin:14px 14px 4px;padding:12px;border-radius:16px;background:var(--soft);border:1px solid var(--border);display:flex;align-items:center;gap:12px}
+    .drawer-body{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+    .drawer-sec{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);padding:14px 12px 6px}
+    .drawer-item{width:100%;text-align:left;padding:11px 14px;background:none;border:none;border-radius:12px;color:var(--text);font-size:.88rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background .15s,color .15s}
+    .drawer-item:hover{background:var(--soft)}
+    .drawer-item.active{background:rgba(99,102,241,.14);color:var(--primary);font-weight:700}
+    .drawer-foot{padding:10px 12px 14px;border-top:1px solid var(--border)}
 
     /* Expressive Install Sheet (YouTube Studio style) */
     .install-sheet{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 1.5rem);max-width:460px;background:var(--card);border:1px solid rgba(99,102,241,.4);border-radius:24px;padding:1.2rem;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:55;display:flex;flex-direction:column;gap:14px;animation:slideUp .28s ease-out}
@@ -153,17 +165,20 @@
 
     @media(max-width:960px){.overview-grid{grid-template-columns:1fr 1fr}.wallet-card{grid-column:1/-1}.content-grid{grid-template-columns:1fr}}
     @media(max-width:760px){.auth-shell{grid-template-columns:1fr}.auth-visual{padding:1.5rem}}
-    @media(max-width:560px){.nav-container{padding:0 .75rem}.brand-badge,.hide-xs,.profile-pill-name{display:none}.profile-pill{padding:3px}.brand-title{font-size:1.05rem}.overview-grid{grid-template-columns:1fr}.tx-tools{grid-template-columns:1fr}.tx-item{flex-wrap:wrap}.tx-left{flex-basis:100%}.tx-right{margin-left:auto}.table-card{padding:1.1rem}.donut-wrap{flex-direction:column;text-align:center}.grid-2{grid-template-columns:1fr}.install-actions{grid-template-columns:1fr}}
+    @media(max-width:560px){.nav-container{padding:0 .75rem}.brand-badge,.hide-xs,.profile-pill-name{display:none}.profile-pill{padding:3px}.brand-title{font-size:1.02rem}.overview-grid{grid-template-columns:1fr}.tx-tools{grid-template-columns:1fr}.tx-item{flex-wrap:wrap}.tx-left{flex-basis:100%}.tx-right{margin-left:auto}.table-card{padding:1.1rem}.donut-wrap{flex-direction:column;text-align:center}.grid-2{grid-template-columns:1fr}.install-actions{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <header>
     <div class="nav-container">
-      <div class="brand">
-        <div class="brand-icon">
-          <img src="./icon-192.png" alt="MYBUDGET" onerror="this.remove();this.parentNode.innerHTML='<svg viewBox=\'0 0 24 24\'><path d=\'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm13 5h5v2h-5a1 1 0 0 1 0-2z\'/></svg>'">
+      <div class="nav-left">
+        <button type="button" id="menuBtn" class="btn-icon btn-menu-left" data-label="menu"><span data-icon="menu"></span></button>
+        <div class="brand">
+          <div class="brand-icon">
+            <img src="./icon-192.png" alt="MYBUDGET" onerror="this.remove();this.parentNode.innerHTML='<svg viewBox=\'0 0 24 24\'><path d=\'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm13 5h5v2h-5a1 1 0 0 1 0-2z\'/></svg>'">
+          </div>
+          <div><span class="brand-title">MYBUDGET</span> <span class="brand-badge">PRO</span></div>
         </div>
-        <div><span class="brand-title">MYBUDGET</span> <span class="brand-badge">PRO</span></div>
       </div>
       <div class="nav-actions">
         <button id="langBtn" class="btn-icon" data-label="lang"><span data-icon="globe"></span><span id="langText">PT</span></button>
@@ -173,28 +188,56 @@
           <span class="profile-pill-name" id="headerName"></span>
         </button>
         <button type="button" class="btn-icon btn-logout" id="headerLogoutBtn" hidden><span data-icon="logout"></span><span class="hide-xs" data-i="logoutShort"></span></button>
-        <button type="button" id="menuBtn" class="btn-icon" data-label="menu"><span data-icon="menu"></span><span class="hide-xs" data-i="menu"></span></button>
-        <div id="dropdownMenu" class="dropdown">
-          <div class="dropdown-user" id="userSummary" hidden>
-            <span class="avatar-circle" id="menuAvatar">MB</span>
-            <div style="min-width:0"><strong id="menuFullName" style="display:block;color:var(--text);font-size:.82rem"></strong><span id="userEmailLbl" style="font-size:.72rem"></span></div>
-          </div>
-          <div id="userMenuItems" hidden>
-            <button class="dropdown-item" id="menuProfileBtn"><span data-icon="user"></span><span data-i="myProfile"></span></button>
-            <button class="dropdown-item" id="menuCatsBtn"><span data-icon="tags"></span><span data-i="manageCats"></span></button>
-            <button class="dropdown-item" id="csvBtn"><span data-icon="down"></span><span data-i="csv"></span></button>
-            <button class="dropdown-item" id="jsonBtn"><span data-icon="save"></span><span data-i="json"></span></button>
-            <button class="dropdown-item" id="impBtn"><span data-icon="upload"></span><span data-i="imp"></span></button>
-            <button class="dropdown-item" id="logoutBtn" style="color:var(--danger)"><span data-icon="logout"></span><span data-i="logout"></span></button>
-          </div>
-          <button class="dropdown-item" id="menuInstallBtn" hidden style="color:var(--success)"><span data-icon="phone"></span><span data-i="installApp"></span></button>
-          <button class="dropdown-item" id="waBtn"><span data-icon="chat"></span><span data-i="wa"></span></button>
-          <button class="dropdown-item" id="aboutBtn"><span data-icon="info"></span><span data-i="about"></span></button>
-        </div>
-        <input type="file" id="file" accept=".json,application/json" hidden>
       </div>
     </div>
   </header>
+
+  <!-- Painel Lateral Deslizante (estilo YouTube Studio / Google Studio) -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="brand">
+        <div class="brand-icon" style="width:34px;height:34px;border-radius:10px">
+          <img src="./icon-192.png" alt="MYBUDGET" onerror="this.remove()">
+        </div>
+        <div><strong style="font-size:1.05rem;letter-spacing:-.4px">MYBUDGET</strong> <span class="brand-badge">PRO</span></div>
+      </div>
+      <button type="button" class="btn-icon btn-menu-left" id="closeDrawerBtn" data-label="close"><span data-icon="x"></span></button>
+    </div>
+
+    <div class="drawer-user" id="userSummary" hidden>
+      <span class="avatar-circle" id="menuAvatar" style="width:42px;height:42px;font-size:.9rem">MB</span>
+      <div style="min-width:0;flex:1">
+        <strong id="menuFullName" style="display:block;font-size:.9rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></strong>
+        <span id="userEmailLbl" style="font-size:.74rem;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis"></span>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <div id="userMenuItems" hidden>
+        <div class="drawer-sec" data-i="secNav"></div>
+        <button type="button" class="drawer-item active" id="navDashBtn"><span data-icon="home"></span><span data-i="dashboard"></span></button>
+        <button type="button" class="drawer-item" id="navAddBtn"><span data-icon="plus"></span><span data-i="add"></span></button>
+        <button type="button" class="drawer-item" id="menuCatsBtn"><span data-icon="tags"></span><span data-i="manageCats"></span></button>
+        <button type="button" class="drawer-item" id="menuProfileBtn"><span data-icon="user"></span><span data-i="myProfile"></span></button>
+
+        <div class="drawer-sec" data-i="secData"></div>
+        <button type="button" class="drawer-item" id="csvBtn"><span data-icon="down"></span><span data-i="csv"></span></button>
+        <button type="button" class="drawer-item" id="jsonBtn"><span data-icon="save"></span><span data-i="json"></span></button>
+        <button type="button" class="drawer-item" id="impBtn"><span data-icon="upload"></span><span data-i="imp"></span></button>
+      </div>
+
+      <div class="drawer-sec" data-i="secSupport"></div>
+      <button type="button" class="drawer-item" id="menuInstallBtn" hidden style="color:var(--success)"><span data-icon="phone"></span><span data-i="installApp"></span></button>
+      <button type="button" class="drawer-item" id="waBtn"><span data-icon="chat"></span><span data-i="wa"></span></button>
+      <button type="button" class="drawer-item" id="aboutBtn"><span data-icon="info"></span><span data-i="about"></span></button>
+    </div>
+
+    <div class="drawer-foot" id="drawerFoot" hidden>
+      <button type="button" class="drawer-item" id="logoutBtn" style="color:var(--danger)"><span data-icon="logout"></span><span data-i="logout"></span></button>
+    </div>
+  </aside>
+  <input type="file" id="file" accept=".json,application/json" hidden>
 
   <section id="authView" class="auth-wrap" hidden>
     <div class="auth-shell">
@@ -454,8 +497,9 @@ const DEFAULT_CATS=[
 const PALETTE=['#6366F1','#10B981','#F59E0B','#EF4444','#06B6D4','#EC4899'];
 
 const T={
-  dashboard:['Painel Financeiro','Financial Dashboard'],slogan:['Controle o seu dinheiro. Construa o seu futuro.','Control your money. Build your future.'],
+  dashboard:['Painel Geral','Dashboard'],slogan:['Controle o seu dinheiro. Construa o seu futuro.','Control your money. Build your future.'],
   hello:['Olá, {n}!','Hello, {n}!'],ageSub:['{n} anos','{n} years old'],
+  secNav:['Navegação','Navigation'],secData:['Dados & Backups','Data & Backups'],secSupport:['App & Suporte','App & Support'],
   heroAuthTitle:['Organize as suas finanças com clareza','Manage your money with clarity'],
   privBadge:['Conta privada','Private account'],cloudBadge:['Guardado na nuvem','Cloud synced'],
   add:['Nova Transacção','New transaction'],edit:['Editar transacção','Edit transaction'],balance:['Saldo Disponível','Available balance'],
@@ -504,6 +548,7 @@ const T={
 
 const ICONS={
   plus:'M12 5v14M5 12h14',
+  home:'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10',
   phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
   sun:'M12 4V2M12 22v-2M4 12H2M22 12h-2M19.07 4.93l-1.41 1.41M6.34 17.66l-1.41 1.41M19.07 19.07l-1.41-1.41M6.34 6.34L4.93 4.93M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
   moon:'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z',
@@ -563,6 +608,9 @@ const uuid=()=>crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+
+function openDrawer(){$('sideDrawer').classList.add('open');$('sideDrawer').setAttribute('aria-hidden','false');$('drawerBackdrop').classList.add('show')}
+function closeDrawer(){$('sideDrawer').classList.remove('open');$('sideDrawer').setAttribute('aria-hidden','true');$('drawerBackdrop').classList.remove('show')}
 
 function initialsOf(){
   const a=profile.first_name?.trim(),b=profile.last_name?.trim();
@@ -707,7 +755,7 @@ function render(){
   const logged=!!currentUser;
   $('authView').hidden=logged;$('appMain').hidden=!logged;
   $('profileBtn').hidden=!logged;$('headerLogoutBtn').hidden=!logged;
-  $('userMenuItems').hidden=!logged;$('userSummary').hidden=!logged;
+  $('userMenuItems').hidden=!logged;$('userSummary').hidden=!logged;$('drawerFoot').hidden=!logged;
 
   renderAuth();
   if(!logged)return;
@@ -822,6 +870,7 @@ function setType(type,cat,sub){
   fillSubs(sub);
 }
 function openForm(x){
+  closeDrawer();
   editing=x?x.id:null;$('form').reset();$('errAmt').textContent=$('errDate').textContent='';
   $('modalTitle').textContent=t(x?'edit':'add');
   setType(x?x.type:'expense',x&&x.cat,x&&x.sub);
@@ -840,7 +889,7 @@ wirePassToggle('toggleAuthPass','authPass');
 wirePassToggle('toggleProfPass','profNewPass');
 
 function openProfile(){
-  $('dropdownMenu').classList.remove('show');
+  closeDrawer();
   $('profFirst').value=profile.first_name||'';
   $('profLast').value=profile.last_name||'';
   $('profAge').value=profile.age||'';
@@ -921,9 +970,7 @@ function renderCatMgr(){
       bInp.type='number';bInp.min='0';bInp.step='50';bInp.placeholder=t('noLimit');bInp.value=c.budget>0?c.budget:'';
       bInp.onchange=async()=>{const v=Number(bInp.value);c.budget=v>0?Math.round(v*100)/100:0;await saveProfileCloud();render()};
       bRow.append(bLbl,bInp);box.append(top,bRow);
-    }else{
-      box.append(top);
-    }
+    }else box.append(top);
 
     c.subs.forEach(s=>{
       const chip=el('span','sub-chip',s[lang]||s.pt);
@@ -946,7 +993,7 @@ function renderCatMgr(){
   }));
 }
 function openCatMgr(type){
-  $('dropdownMenu').classList.remove('show');
+  closeDrawer();
   renamingCatId=null;catMgrType=type||'expense';renderCatMgr();$('catsModal').showModal();
 }
 $('catTabExp').onclick=()=>{catMgrType='expense';renamingCatId=null;renderCatMgr()};
@@ -978,6 +1025,7 @@ async function remove(id){
   });
 }
 function ask(title,text,buttons){
+  closeDrawer();
   $('askTitle').textContent=title;$('askText').textContent=text;
   $('askBtns').replaceChildren(...buttons.map(([label,fn,cls])=>{const b=el('button',cls||'btn-cancel',label);b.type='button';b.onclick=()=>{$('ask').close();if(fn)fn()};return b}));
   $('ask').showModal();
@@ -987,6 +1035,7 @@ function download(name,text,type){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function exportCSV(){
+  closeDrawer();
   const cell=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
   const rows=[['ID',t('type'),t('amount'),t('cat'),t('sub'),t('desc'),t('date')],...list.map(x=>[x.id,t(x.type==='expense'?'exp':'inc'),x.amount.toFixed(2),catName(x.cat),subName(x.cat,x.sub),x.desc,x.date])];
   download(`mybudget_${iso(new Date())}.csv`,'\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
@@ -1054,10 +1103,12 @@ $('authForm').onsubmit=async e=>{
   if(authMode==='signup'&&!res.data.session)setAuthMsg(t('authCreated'),'ok');
 };
 
-const doLogout=async()=>{$('dropdownMenu').classList.remove('show');if(sb)await sb.auth.signOut()};
+const doLogout=async()=>{closeDrawer();if(sb)await sb.auth.signOut()};
 $('logoutBtn').onclick=doLogout;$('headerLogoutBtn').onclick=doLogout;
 $('profileBtn').onclick=openProfile;$('menuProfileBtn').onclick=openProfile;
 $('menuCatsBtn').onclick=()=>openCatMgr('expense');$('dashCatsBtn').onclick=()=>openCatMgr('expense');$('formCatsBtn').onclick=()=>openCatMgr(txType);
+$('navDashBtn').onclick=()=>{closeDrawer();window.scrollTo({top:0,behavior:'smooth'})};
+$('navAddBtn').onclick=()=>openForm();
 
 $('searchTx').oninput=e=>{searchQ=e.target.value;render()};
 $('catFilter').onchange=e=>{catFilter=e.target.value;render()};
@@ -1072,14 +1123,17 @@ $('prevBtn').onclick=()=>shift(-1);$('nextBtn').onclick=()=>shift(1);
 $('undoBtn').onclick=()=>{$('toast').hidden=true;if(undoFn)undoFn();undoFn=null};
 $('langBtn').onclick=()=>{lang=lang==='pt'?'en':'pt';store('mybudget_lang',lang);$('toast').hidden=true;render()};
 $('themeBtn').onclick=()=>{store('mybudget_theme',document.documentElement.classList.toggle('dark')?'dark':'light');render()};
-$('menuBtn').onclick=e=>{e.stopPropagation();$('dropdownMenu').classList.toggle('show')};
-document.addEventListener('click',e=>{if(!e.target.closest('#dropdownMenu'))$('dropdownMenu').classList.remove('show')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dropdownMenu').classList.remove('show')});
+
+$('menuBtn').onclick=()=>($('sideDrawer').classList.contains('open')?closeDrawer():openDrawer());
+$('closeDrawerBtn').onclick=closeDrawer;
+$('drawerBackdrop').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
 $('csvBtn').onclick=exportCSV;
-$('jsonBtn').onclick=()=>download(`mybudget_backup_${iso(new Date())}.json`,JSON.stringify(list,null,2),'application/json');
-$('impBtn').onclick=()=>$('file').click();
-$('waBtn').onclick=()=>window.open('https://wa.me/258866737339','_blank','noopener');
-$('aboutBtn').onclick=()=>ask(t('about'),'MYBUDGET v2.4 (PWA Cloud)\nDev: Messias Matsinhe\nEmail: matsinhemessias7@gmail.com\nWhatsApp: +258 866 737 339\nNEP Moçambique',[[t('close')]]);
+$('jsonBtn').onclick=()=>{closeDrawer();download(`mybudget_backup_${iso(new Date())}.json`,JSON.stringify(list,null,2),'application/json')};
+$('impBtn').onclick=()=>{closeDrawer();$('file').click()};
+$('waBtn').onclick=()=>{closeDrawer();window.open('https://wa.me/258866737339','_blank','noopener')};
+$('aboutBtn').onclick=()=>ask(t('about'),'MYBUDGET v2.5 (Cloud)\nDev: Messias Matsinhe\nEmail: matsinhemessias7@gmail.com\nWhatsApp: +258 866 737 339\nNEP Moçambique',[[t('close')]]);
 
 // PWA: Banner estilo YouTube Studio + Service Worker
 const isStandalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1096,7 +1150,7 @@ window.addEventListener('appinstalled',()=>{
   deferredPrompt=null;$('installBanner').hidden=true;$('menuInstallBtn').hidden=true;toast(t('appInstalled'));
 });
 const triggerInstall=async()=>{
-  $('dropdownMenu').classList.remove('show');
+  closeDrawer();
   if(deferredPrompt){
     deferredPrompt.prompt();await deferredPrompt.userChoice;
     deferredPrompt=null;$('installBanner').hidden=true;
