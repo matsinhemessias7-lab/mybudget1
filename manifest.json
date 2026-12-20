@@ -2,14 +2,14 @@
   "id": "mybudget-pro-app",
   "name": "MYBUDGET PRO",
   "short_name": "MYBUDGET",
-  "description": "Controle o seu dinheiro. Construa o seu futuro.",
+  "description": "Control your money. Build your future.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#070B14",
   "theme_color": "#4F46E5",
-  "lang": "pt",
+  "lang": "en",
   "icons": [
     {
       "src": "./icon-192.png",
