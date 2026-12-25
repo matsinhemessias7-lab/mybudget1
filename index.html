@@ -127,6 +127,156 @@
     .about-content{max-width:940px;width:100%;margin:0 auto;padding:1rem 1.25rem 2.5rem;line-height:1.6}
     .about-content h2{font-size:1.4rem;margin-bottom:.6rem}.about-content h3{font-size:1.05rem;margin:1.2rem 0 .4rem}.about-content h4{font-size:.92rem;margin-top:.7rem}
     .about-content p,.about-content li{color:var(--muted);font-size:.9rem}.about-content ul,.about-content ol{padding-left:1.25rem}
+  
+/* MYBUDGET — actualização visual, sem alterar a lógica da aplicação */
+:root{
+  --primary:#625BEB;
+  --primary2:#4F46E5;
+  --gold:#F5C84C;
+  --shadow:0 12px 34px rgba(15,23,42,.10);
+}
+html.dark{
+  --bg:#0B1020;
+  --surface:#121A2B;
+  --elevated:#1A2539;
+  --border:rgba(148,163,184,.15);
+  --text:#F4F7FC;
+  --muted:#A7B3C7;
+  --shadow:0 16px 38px rgba(0,0,0,.24);
+}
+html:not(.dark){
+  --bg:#F4F7FC;
+  --surface:#FFFFFF;
+  --elevated:#F1F4FA;
+  --border:rgba(30,41,59,.09);
+  --text:#172033;
+  --muted:#64748B;
+  --shadow:0 12px 30px rgba(30,41,59,.065);
+}
+body{letter-spacing:-.01em}
+header{
+  height:70px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-container{max-width:1600px;margin:0 auto;padding:0 clamp(14px,2.4vw,34px)}
+.brand-icon{width:38px;height:38px;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.16)}
+.brand-title{font-size:1.18rem;letter-spacing:-.65px}
+.brand-badge{font-size:.64rem;letter-spacing:.55px}
+.workspace{min-height:calc(100vh - 70px)}
+.sidebar{top:70px;height:calc(100vh - 70px);width:270px}
+body.sb-collapsed .sidebar{width:76px}
+.sb-body{padding:12px}
+.sb-item{padding:11px 13px;border-radius:11px;margin:2px 0}
+.sb-item.active{background:linear-gradient(100deg,rgba(99,102,241,.16),rgba(99,102,241,.055));box-shadow:inset 3px 0 0 var(--primary)}
+.sb-item.active [data-icon]{color:var(--primary)}
+main{max-width:1450px;padding:clamp(18px,2.4vw,34px) clamp(16px,2.6vw,38px) 42px;gap:1.5rem}
+.page-head{padding:4px 0 10px}
+.page-head h1{font-size:clamp(1.45rem,2.2vw,1.9rem);letter-spacing:-.8px}
+.page-head p{font-size:.9rem;line-height:1.55}
+.kpi-grid{gap:clamp(10px,1.3vw,18px)}
+.card,.panel-card{
+  border-radius:19px;
+  box-shadow:var(--shadow);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.card{padding:1.35rem;min-height:150px;position:relative;overflow:hidden}
+.card:not(.card-balance):hover,.panel-card:hover{transform:translateY(-2px);border-color:rgba(99,102,241,.28)}
+.card-balance{
+  background:radial-gradient(ellipse at 100% 0%,rgba(245,200,76,.18),transparent 54%),linear-gradient(145deg,rgba(99,102,241,.09),transparent 72%),var(--surface);
+  border:1px solid rgba(245,200,76,.28);
+  border-top:3px solid var(--gold);
+}
+.card-label{font-size:.72rem;letter-spacing:.7px}
+.card-val{font-size:clamp(1.35rem,2vw,1.8rem);letter-spacing:-.8px}
+.kpi-badge{width:38px;height:38px;border-radius:12px}
+.panel-card{padding:clamp(16px,1.8vw,24px);gap:1.1rem}
+.panel-head h2{font-size:1.03rem;letter-spacing:-.3px}
+.filters{padding:4px;border-radius:11px}
+.filter-btn{padding:7px 13px}
+.filter-btn.active{background:var(--primary);color:white;box-shadow:0 3px 10px rgba(79,70,229,.22)}
+.btn-primary{
+  background:linear-gradient(135deg,#716AF4,#4F46E5);
+  border-radius:11px;
+  box-shadow:0 6px 16px rgba(79,70,229,.22);
+}
+.btn-icon,.profile-pill,.cat-select,.search-box input{border-radius:11px}
+.table-wrap{border-radius:14px}
+table.tx-table th{letter-spacing:.65px}
+table.tx-table td{padding:13px 14px}
+.auth-wrap{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 12% 10%,rgba(99,102,241,.13),transparent 35%),
+    radial-gradient(ellipse at 90% 85%,rgba(16,185,129,.08),transparent 32%);
+  padding:clamp(18px,4vw,48px) 18px;
+}
+.auth-shell{
+  max-width:1040px;
+  border-radius:26px;
+  box-shadow:0 24px 70px rgba(15,23,42,.15);
+}
+.auth-visual{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 12%,rgba(99,102,241,.42),transparent 35%),
+    linear-gradient(145deg,#0B1020 0%,#171D43 58%,#28266B 100%);
+  padding:clamp(24px,3vw,42px);
+}
+.auth-visual:after{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:50%;
+  right:-110px;bottom:-130px;
+  box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 50px rgba(255,255,255,.02);
+  pointer-events:none;
+}
+.auth-visual h2{font-size:clamp(1.65rem,2.7vw,2.15rem);letter-spacing:-.8px;line-height:1.16}
+.auth-visual p{font-size:.95rem;line-height:1.7;max-width:42ch}
+.auth-form-box{padding:clamp(24px,3.5vw,48px)}
+.auth-head h1{font-size:1.65rem;letter-spacing:-.6px}
+.auth-tabs{border-radius:13px}
+.auth-tab.active{color:var(--primary)}
+input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--primary)!important;
+  box-shadow:0 0 0 3px rgba(99,102,241,.12);
+}
+button{transition:transform .18s ease,filter .18s ease,background .18s ease}
+button:active{transform:scale(.985)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(99,102,241,.35);outline-offset:2px}
+@media(max-width:900px){
+  .sidebar{width:245px}
+  main{padding:22px 18px 34px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  header{height:62px}
+  .workspace{min-height:calc(100vh - 62px)}
+  .sidebar{top:62px;height:calc(100vh - 62px)}
+  main{padding:18px 13px 28px;gap:1.1rem}
+  .page-head{align-items:flex-start}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .card{padding:13px;min-height:132px;border-radius:15px}
+  .card-val{font-size:clamp(1.08rem,5vw,1.4rem);white-space:normal;overflow-wrap:anywhere}
+  .card-label{font-size:.64rem}
+  .panel-card{padding:15px;border-radius:15px}
+  .auth-shell{border-radius:19px}
+  .auth-visual{padding:23px}
+  .auth-form-box{padding:23px}
+}
+@media(max-width:390px){
+  .kpi-grid{grid-template-columns:1fr}
+  .card{min-height:118px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
   </style>
 </head>
 <body>
