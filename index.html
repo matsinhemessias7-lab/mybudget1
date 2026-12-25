@@ -1,12 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0F1115">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>MYBUDGET — Control your money. Build your future.</title>
+  <title>MYBUDGET — Controlo de despesas e poupança grátis</title>
+  <meta name="description" content="Aplicativo grátis para controlar o seu orçamento: registe receitas e despesas em meticais, defina limites mensais e saiba como poupar dinheiro.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MYBUDGET — Controlo de despesas e poupança grátis">
+  <meta property="og:description" content="Aplicativo grátis para controlar o seu orçamento: registe receitas e despesas em meticais, defina limites mensais e saiba como poupar dinheiro.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MYBUDGET", "description": "Aplicativo grátis para controlar o seu orçamento: registe receitas e despesas em meticais, defina limites mensais e saiba como poupar dinheiro.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, Android, iOS", "inLanguage": ["pt", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MZN"}, "author": {"@type": "Person", "name": "Messias Matsinhe"}}</script>
   <script>
     (function(){try{var m=localStorage.getItem('mybudget_theme')||'system',d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=d?'#0F1115':'#F8FAFC';}catch(e){}})();
   </script>
@@ -119,6 +124,9 @@
     .lang-pick .seg-btn{padding:10px 8px;font-size:.88rem;font-weight:800}
     .sb-foot{padding:10px;border-top:1px solid var(--border)}
     .c-gold{color:var(--gold)}
+    .about-content{max-width:940px;width:100%;margin:0 auto;padding:1rem 1.25rem 2.5rem;line-height:1.6}
+    .about-content h2{font-size:1.4rem;margin-bottom:.6rem}.about-content h3{font-size:1.05rem;margin:1.2rem 0 .4rem}.about-content h4{font-size:.92rem;margin-top:.7rem}
+    .about-content p,.about-content li{color:var(--muted);font-size:.9rem}.about-content ul,.about-content ol{padding-left:1.25rem}
   </style>
 </head>
 <body>
@@ -231,6 +239,11 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="aboutContent" class="about-content">
+    <div data-about="pt" lang="pt"><h2>Controle o seu orçamento e poupe dinheiro</h2><p>O MYBUDGET é um aplicativo grátis de finanças pessoais, feito em Moçambique. Serve para registar o que ganha e o que gasta, em meticais, e ver para onde vai o seu dinheiro.</p><h3>O que pode fazer</h3><ul><li>Registar receitas e despesas</li><li>Organizar os gastos por categoria, como transporte, internet e material escolar</li><li>Definir limites mensais de despesas</li><li>Ver o saldo disponível e a taxa de poupança</li><li>Exportar os seus registos em CSV</li></ul><h3>Como poupar dinheiro todos os meses</h3><ol><li>Anote todas as despesas, mesmo as pequenas.</li><li>Defina um limite para cada categoria.</li><li>Separe a poupança assim que receber o dinheiro.</li><li>No fim do mês, veja onde gastou mais e ajuste.</li></ol><h3>Perguntas frequentes</h3><h4>O MYBUDGET é grátis?</h4><p>Sim. Cria uma conta com email e palavra-passe e começa a usar.</p><h4>Funciona no telemóvel?</h4><p>Sim. Abre no navegador e também pode ser instalado no ecrã inicial.</p></div>
+    <div data-about="en" lang="en" hidden><h2>Track your budget and save money</h2><p>MYBUDGET is a free personal finance app made in Mozambique. Record what you earn and spend, in meticais, and see where your money goes.</p><h3>What you can do</h3><ul><li>Record income and expenses</li><li>Group spending by category, such as transport, internet and school materials</li><li>Set monthly spending limits</li><li>See your available balance and savings rate</li><li>Export your records as CSV</li></ul><h3>How to save money every month</h3><ol><li>Write down every expense, even small ones.</li><li>Set a limit for each category.</li><li>Put savings aside as soon as you get paid.</li><li>At month end, check where you spent most and adjust.</li></ol><h3>Frequently asked questions</h3><h4>Is MYBUDGET free?</h4><p>Yes. Create an account with email and password and start.</p><h4>Does it work on phones?</h4><p>Yes. It opens in the browser and can be added to your home screen.</p></div>
   </section>
 
   <!-- Workspace (YouTube Studio + Google Ads + Monarch + Stripe) -->
@@ -596,7 +609,7 @@ function applyTheme(){
   const d=isDark();document.documentElement.classList.toggle('dark',d);
   const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=d?'#0F1115':'#F8FAFC';
 }
-let lang='en',list=[],page='dashboard',filter='all',catFilter='all',searchQ='',period='month',anchor=new Date(),txType='expense',editing=null,undoFn=null,timer;
+let lang='pt',list=[],page='dashboard',filter='all',catFilter='all',searchQ='',period='month',anchor=new Date(),txType='expense',editing=null,undoFn=null,timer;
 let authMode='login',currentUser=null,loadingData=false,dbError='';
 let cats=structuredClone(DEFAULT_CATS),catMgrType='expense',renamingCatId=null,pendingSignupProfile=null;
 let profile={first_name:'',last_name:'',age:null,occupation:'',avatar_url:''},draftAvatar='',deferredPrompt=null;
@@ -872,7 +885,7 @@ function syncProfileInputs(){
 }
 
 function render(){
-  document.documentElement.lang=lang;document.title='MYBUDGET — '+t('slogan');
+  document.documentElement.lang=lang;document.title=lang==='pt'?'MYBUDGET — Controlo de despesas e poupança grátis':'MYBUDGET — Free budget and expense tracker';
   all('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   all('[data-label]').forEach(e=>{e.title=t(e.dataset.label);e.setAttribute('aria-label',e.title)});
   all('.sb-item').forEach(b=>{const txt=b.querySelector('.sb-text');if(txt)b.title=txt.textContent});
@@ -888,6 +901,8 @@ function render(){
   $('topAddBtn').hidden=!logged;$('avatarWrap').hidden=!logged;$('guestControls').hidden=logged;
   if(!logged)closeAvatarMenu();
   $('menuBtn').hidden=!logged;
+  $('aboutContent').hidden=logged;
+  all('[data-about]').forEach(e=>e.hidden=e.dataset.about!==lang);
 
   renderAuth();
   if(!logged)return;
@@ -1239,11 +1254,10 @@ const closeInstall=()=>{const d=$('installBanner');if(d.open)d.close()};
 $('installBanner').addEventListener('close',()=>{skippedInstall=true;try{sessionStorage.setItem('mybudget_skip_install','1')}catch(e){}});
 if(!isStandalone){
   $('menuInstallBtn').hidden=false;
-  if(!skippedInstall)openInstall();
 }
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();deferredPrompt=e;
-  if(!isStandalone&&!skippedInstall)openInstall();
+  if(currentUser&&!isStandalone&&!skippedInstall)openInstall();
 });
 window.addEventListener('appinstalled',()=>{
   deferredPrompt=null;closeInstall();$('menuInstallBtn').hidden=true;toast(t('appInstalled'));
@@ -1262,7 +1276,7 @@ $('menuInstallBtn').onclick=triggerInstall;
 $('continueSiteBtn').onclick=closeInstall;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
-lang=read('mybudget_lang')==='pt'?'pt':'en';
+lang=read('mybudget_lang')==='en'?'en':'pt';
 {const m=read('mybudget_theme');themeMode=(m==='dark'||m==='light')?m:'system';applyTheme()}
 if(read('mybudget_sb_col')==='1')document.body.classList.add('sb-collapsed');
 
@@ -1271,7 +1285,7 @@ if(sb){
     const nextUser=session?.user||null,changed=currentUser?.id!==nextUser?.id;
     currentUser=nextUser;
     if(!currentUser){list=[];dbError='';page='dashboard';cats=structuredClone(DEFAULT_CATS);profile={first_name:'',last_name:'',age:null,occupation:'',avatar_url:''};render();return}
-    if(changed)loadFromCloud();else render();
+    if(changed){loadFromCloud();if(!isStandalone&&!skippedInstall)openInstall();}else render();
   });
 }else render();
 </script>
